@@ -1,36 +1,84 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Aveny — Proje Yönetim Paneli
 
-## Getting Started
+Bu proje, Aveny bünyesinde geliştirilen dahili bir **proje yönetim panelidir.** Müşteri projelerini listelemek ve detaylarını görüntülemek amacıyla geliştirilmiştir.
 
-First, run the development server:
+## Kurulum
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Uygulama [http://localhost:3000](http://localhost:3000) adresinde çalışacaktır.
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 🚨 Görev
 
-## Learn More
+Bu repo sana devredildi. Bir önceki geliştirici projeyi yarım bıraktı.
 
-To learn more about Next.js, take a look at the following resources:
+Müşteri bugün aradı:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+> _"Projeler sayfasına giriyorum, hiçbir şey göremiyorum. Bir projeye tıklayabildiğimde de hangisine tıklarsam aynısını görüyorum. Sekme başlığında da 'undefined | Aveny' yazıyor."_
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Müşteri canlı kullanımda. **Acil.**
 
-## Deploy on Vercel
+---
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Beklenen Çalışma Şekli
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Sayfa yapısı
+
+```
+/                 → Ana sayfa
+/projects         → Proje listesi
+/projects/[id]    → Proje detay sayfası
+```
+
+### Sekme başlıkları (metadata)
+
+| Sayfa            | Beklenen `<title>`     |
+| ---------------- | ---------------------- |
+| `/`              | `Aveny`                |
+| `/projects`      | `Projeler \| Aveny`    |
+| `/projects/[id]` | `{Proje Adı} \| Aveny` |
+
+Detay sayfasında ayrıca `description` metadata'sı da olmalı:
+
+```
+{Proje Adı} projesine ait detay bilgileri
+```
+
+### Detay sayfası davranışı
+
+- `/projects/1` → 1 numaralı projeye ait bilgiler görünmeli
+- `/projects/2` → 2 numaralı projeye ait bilgiler görünmeli
+- Olmayan bir ID girilirse → kullanıcıya anlamlı bir "bulunamadı" mesajı gösterilmeli
+
+---
+
+## Teslim
+
+1 Saatlik süre dolduğunda yanına şunu ekle:
+
+**3-5 cümlelik kısa not:**
+
+- Ne buldun?
+- Neden kaynaklanıyordu?
+- Ne yaptın?
+
+> Not kısmı en az kod kadar önemli.
+
+---
+
+## Kurallar
+
+- Yapay zeka araçları kullanılamaz (ChatGPT, Claude, Copilot vb.)
+- İnternet araştırması ve Next.js dokümantasyonu serbesttir
+- Süre içinde ekiple iletişim kurulmaz. Kolay gelsin 🥂
+
+---
+
+### Teslim Notu
+
+Projeler sayfasında listenin gelmediğini gördüm, bunun nedeni kodda listeyi göstermek için yazılan şartlı ifade ters yazılmışsın (length <= 0), onu iki dakikada düzelttim. Detay sayfasına girince de hep aynı proje geliyordu çünkü oraya ID'yi elle '1' diye yazmışsın, onu da id ye göre parametreden gelecek şekilde dinamik yaptım. Son olarak bu yeni Next.js versiyonunda params artık asenkron çalıştığı için sekme başlığı undefined görünüyordu, await kullanarak o sorunu da hallettim ve yaptığım düzenlemeler için kendimce açıklamalar ekledim. Şu an olmayan bir ID yazınca da hata vermiyor, adam akıllı bulunamadı diyor.
